@@ -1,0 +1,784 @@
+/* ==========================================================================
+   SITE PATRIMOINE DE LUTTER - HISTOIRE ET SOCIÉTÉ
+   Charte graphique conforme à TEMPLATE.md & charte UI/UX patrimoniale
+   ========================================================================== */
+
+/* --- Variables de Style & Design System --- */
+:root {
+  /* Couleurs imposées par TEMPLATE.md */
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-copper: #B87333;
+  --color-copper-light: #d68f4d;
+  --color-copper-dark: #8c521f;
+  --color-copper-glow: rgba(184, 115, 51, 0.18);
+
+  /* Nuances neutres & patrimoniales */
+  --color-bg-body: #fbf9f6;
+  --color-bg-card: #ffffff;
+  --color-bg-card-alt: #f5f1eb;
+  --color-text-main: #1f1f1f;
+  --color-text-muted: #5e5954;
+  --color-border: #e9e3da;
+  --color-border-hover: #d2c5b3;
+
+  /* Typographies */
+  --font-serif: 'Cinzel', 'Playfair Display', 'Baskerville', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  /* Ombres & Transitions */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-card: 0 8px 24px rgba(35, 25, 15, 0.07);
+  --shadow-card-hover: 0 16px 36px rgba(184, 115, 51, 0.18);
+  --transition-smooth: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  --border-radius-card: 18px;
+  --border-radius-img: 14px;
+}
+
+/* --- Reset & Base --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-body);
+  color: var(--color-text-main);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition-smooth);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* --- 1. HEADER & NAVIGATION --- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.35) 65%, transparent 100%);
+  color: var(--color-white);
+  transition: var(--transition-smooth);
+  padding: 1.25rem 2rem;
+}
+
+/* État scrolled selon TEMPLATE.md */
+.site-header.scrolled {
+  background: var(--color-white);
+  color: var(--color-black);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  padding: 0.85rem 2rem;
+}
+
+.header-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2.25rem;
+}
+
+.logo-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  padding: 0.35rem;
+  border-radius: 8px;
+  transition: var(--transition-smooth);
+}
+
+.logo-brand:hover {
+  background: rgba(184, 115, 51, 0.12);
+}
+
+.logo-icon {
+  width: 32px;
+  height: 32px;
+  stroke: var(--color-copper);
+  transition: var(--transition-smooth);
+}
+
+.logo-brand:hover .logo-icon {
+  transform: scale(1.08);
+  filter: drop-shadow(0 2px 6px rgba(184, 115, 51, 0.4));
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 1.75rem;
+}
+
+.nav-item a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: inherit;
+  position: relative;
+  padding: 0.4rem 0;
+  display: inline-block;
+  letter-spacing: 0.02em;
+}
+
+/* Effet soulignement cuivre au survol & actif */
+.nav-item a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-copper);
+  transition: width 0.3s ease;
+}
+
+.nav-item a:hover {
+  color: var(--color-copper);
+}
+
+.nav-item a:hover::after,
+.nav-item.active a::after {
+  width: 100%;
+}
+
+.nav-item.active a {
+  color: var(--color-copper);
+  font-weight: 600;
+}
+
+/* Bouton Burger Mobile */
+.mobile-menu-btn {
+  display: none;
+  margin-left: auto;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  padding: 0.5rem;
+  z-index: 1001;
+}
+
+.mobile-menu-btn svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+}
+
+/* --- 2. BANNIÈRE VISUELLE (HERO) --- */
+.hero-banner {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #1a1612;
+}
+
+.hero-banner-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+  filter: brightness(0.98) contrast(1.04);
+  transform: scale(1.02);
+  transition: transform 8s ease-out;
+}
+
+.hero-banner:hover .hero-banner-image {
+  transform: scale(1.05);
+}
+
+/* Superposition adoucie pour révéler la gravure tout en garantissant le contraste */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, rgba(15, 12, 10, 0.10) 0%, rgba(10, 8, 6, 0.32) 100%),
+              linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0%, transparent 45%, rgba(0, 0, 0, 0.25) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 1.5rem;
+  max-width: 1000px;
+  margin-top: 2rem;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-white);
+  -webkit-text-stroke: 1.5px #000000;
+  paint-order: stroke fill;
+  text-shadow:
+    -2px -2px 0 #000000,
+     2px -2px 0 #000000,
+    -2px  2px 0 #000000,
+     2px  2px 0 #000000,
+     0 4px 18px rgba(0, 0, 0, 0.85);
+  margin-bottom: 0.75rem;
+}
+
+.hero-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0 auto;
+  width: 180px;
+}
+
+.hero-divider::before,
+.hero-divider::after {
+  content: '';
+  flex: 1;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--color-copper), transparent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.hero-divider-symbol {
+  color: var(--color-copper);
+  font-size: 0.9rem;
+  text-shadow: 0 0 4px #000000, 0 0 8px rgba(0, 0, 0, 0.9);
+}
+
+/* --- 3. FIL D'ARIANE & SOUS-TITRE INTRODUCTIF --- */
+.breadcrumb-section {
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+  padding: 1rem 2rem;
+}
+
+.breadcrumb-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.breadcrumb-nav {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.breadcrumb-nav li {
+  display: inline-flex;
+  align-items: center;
+}
+
+.breadcrumb-nav li + li::before {
+  content: '/';
+  margin-right: 0.5rem;
+  color: #a8a096;
+  font-size: 0.8rem;
+}
+
+.breadcrumb-nav a {
+  color: var(--color-text-muted);
+}
+
+.breadcrumb-nav a:hover {
+  color: var(--color-copper);
+}
+
+.breadcrumb-current {
+  color: var(--color-copper-dark);
+  font-weight: 600;
+}
+
+.intro-subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--color-copper);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+/* --- 4. SECTION DE TEXTE DESCRIPTIF --- */
+.descriptive-section {
+  padding: 3.5rem 2rem 2.5rem;
+}
+
+.descriptive-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  background-color: var(--color-bg-card);
+  border-radius: var(--border-radius-card);
+  padding: 3rem 3.5rem;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-border);
+  position: relative;
+  overflow: hidden;
+}
+
+.descriptive-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--color-copper) 0%, var(--color-copper-light) 50%, var(--color-copper) 100%);
+}
+
+.descriptive-header {
+  margin-bottom: 1.75rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.descriptive-tag {
+  display: inline-block;
+  background: var(--color-copper-glow);
+  color: var(--color-copper-dark);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(184, 115, 51, 0.3);
+}
+
+.descriptive-lead {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  line-height: 1.45;
+  color: var(--color-text-main);
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.descriptive-lead::first-letter {
+  font-size: 2.2rem;
+  color: var(--color-copper);
+  font-weight: 700;
+  float: left;
+  margin-right: 0.45rem;
+  line-height: 1;
+}
+
+.descriptive-body p {
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+  line-height: 1.85;
+  margin-bottom: 1.25rem;
+  text-align: justify;
+}
+
+.descriptive-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* --- 5. GRILLE DE BOUTONS CLIQUABLES (NAVIGATION SECONDAIRE) --- */
+.secondary-nav-section {
+  padding: 2.5rem 2rem 5rem;
+}
+
+.secondary-nav-container {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.section-headline {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.section-badge {
+  color: var(--color-copper);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  color: var(--color-text-main);
+  letter-spacing: 0.03em;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.75rem;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background-color: var(--color-copper);
+  border-radius: 2px;
+}
+
+/* Grille 3x3 responsive */
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+/* Carte interactive / Bouton de navigation */
+.topic-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-card);
+  border-radius: var(--border-radius-card);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: var(--transition-smooth);
+  position: relative;
+}
+
+.topic-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--color-copper);
+}
+
+.topic-card:focus-visible {
+  outline: 3px solid var(--color-copper);
+  outline-offset: 3px;
+}
+
+/* Conteneur Image avec coins arrondis ou style médaillon */
+.topic-image-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #2b2520;
+}
+
+.topic-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), filter 0.3s ease;
+}
+
+.topic-card:hover .topic-image {
+  transform: scale(1.08);
+}
+
+/* Effet de liseré cuivre sur l'image */
+.topic-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(15, 12, 10, 0.55) 100%);
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.topic-card:hover .topic-image-overlay {
+  opacity: 0.3;
+}
+
+.topic-card-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  color: var(--color-white);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  letter-spacing: 0.04em;
+}
+
+/* Contenu textuel de la carte */
+.topic-body {
+  padding: 1.5rem 1.6rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: space-between;
+}
+
+.topic-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+  line-height: 1.4;
+  margin-bottom: 1rem;
+  transition: color 0.3s ease;
+}
+
+.topic-card:hover .topic-title {
+  color: var(--color-copper);
+}
+
+.topic-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-copper);
+  margin-top: auto;
+}
+
+.topic-action svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s ease;
+  stroke: currentColor;
+}
+
+.topic-card:hover .topic-action svg {
+  transform: translateX(5px);
+}
+
+/* --- 6. FOOTER (Pied de page conforme TEMPLATE.md) --- */
+.site-footer {
+  background-color: var(--color-black);
+  color: var(--color-white);
+  padding: 3.5rem 2rem 2.5rem;
+  margin-top: auto;
+  border-top: 3px solid var(--color-copper);
+}
+
+.footer-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+}
+
+/* Colonne Gauche : Identité, Copyright & Logos */
+.footer-col-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.footer-copyright {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #cccccc;
+  letter-spacing: 0.03em;
+}
+
+.footer-logos {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.footer-logo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.85rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  font-size: 0.78rem;
+  color: #dfdfdf;
+  transition: var(--transition-smooth);
+}
+
+.footer-logo-badge:hover {
+  background: rgba(184, 115, 51, 0.15);
+  border-color: var(--color-copper);
+  color: var(--color-white);
+}
+
+.footer-logo-icon {
+  width: 20px;
+  height: 20px;
+  stroke: var(--color-copper);
+}
+
+/* Colonne Droite : Navigation Secondaire & Liens Externes */
+.footer-col-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer-btn-link {
+  background: transparent;
+  border: none;
+  color: var(--color-white);
+  font-size: 0.9rem;
+  font-weight: 400;
+  padding: 0.5rem 0.85rem;
+  cursor: pointer;
+  position: relative;
+  transition: var(--transition-smooth);
+  border-radius: 4px;
+}
+
+.footer-btn-link:hover {
+  color: var(--color-copper);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* --- RESPONSIVE DESIGN & MEDIA QUERIES --- */
+@media (max-width: 1024px) {
+  .topic-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+  }
+
+  .descriptive-container {
+    padding: 2.5rem 2rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .mobile-menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100vh;
+    background: #111111;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 5.5rem 2rem 2rem;
+    gap: 1.25rem;
+    box-shadow: -4px 0 20px rgba(0, 0, 0, 0.4);
+    transition: right 0.4s ease;
+  }
+
+  .nav-links.active {
+    right: 0;
+  }
+
+  .nav-item a {
+    font-size: 1.05rem;
+    color: var(--color-white);
+  }
+
+  .hero-banner {
+    height: 380px;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+
+  .footer-col-right {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .footer-btn-link {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    padding: 1rem 1.25rem;
+  }
+
+  .hero-banner {
+    height: 320px;
+  }
+
+  .topic-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .descriptive-section,
+  .secondary-nav-section {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .descriptive-container {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .descriptive-lead {
+    font-size: 1.2rem;
+  }
+
+  .breadcrumb-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

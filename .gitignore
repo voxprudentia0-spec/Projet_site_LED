@@ -1,0 +1,20 @@
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Environnement et secrets
+.env
+*.env
+*.key
+*.token
+
+# Logs et caches
+*.log
+.cache/
+
+# IDE / Éditeurs
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace

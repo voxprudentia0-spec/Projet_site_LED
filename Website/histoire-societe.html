@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Histoire et Société | Patrimoine de Lutter</title>
+  <meta name="description" content="Découvrez l'histoire, la société, les institutions, le château du Blochmont et la mémoire vivante du village de Lutter dans le Sundgau.">
+
+  <!-- Polices Google Fonts (Cinzel pour les titres patrimoniaux et Plus Jakarta Sans pour le corps) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Feuilles de styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ======================================================================
+       1. BARRE DE NAVIGATION (MENU SUPÉRIEUR)
+       Conforme aux spécifications TEMPLATE.md (Transparent initialement,
+       blanc au scroll, accent cuivre #B87333)
+       ====================================================================== -->
+  <header class="site-header" id="main-header">
+    <div class="header-container">
+      <a href="index.html" class="logo-brand" title="Retour à l'accueil" aria-label="Accueil - Patrimoine de Lutter">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+      </a>
+
+      <!-- Bouton Menu Mobile (Burger) -->
+      <button class="mobile-menu-btn" aria-label="Ouvrir le menu de navigation" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <!-- Navigation Principale -->
+      <nav id="primary-nav" aria-label="Navigation principale">
+        <ul class="nav-links">
+          <li class="nav-item"><a href="index.html">Accueil</a></li>
+          <li class="nav-item"><a href="visiter.html">Visiter Lutter</a></li>
+          <li class="nav-item"><a href="bati-ancien.html">Le bâti ancien</a></li>
+          <li class="nav-item"><a href="art-habiter.html">L'art d'habiter</a></li>
+          <li class="nav-item active"><a href="histoire-societe.html" aria-current="page">Histoire et société</a></li>
+          <li class="nav-item"><a href="environnement.html">Environnement</a></li>
+          <li class="nav-item"><a href="qui-sommes-nous.html">Qui sommes nous ?</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       2. BANNIÈRE VISUELLE
+       Grande image horizontale avec titre incrusté "HISTOIRE et SOCIETE"
+       ====================================================================== -->
+  <section class="hero-banner" aria-label="Bannière historique">
+    <img 
+      src="Images/patrimoine-lutter.fr_histoire-societe-bandeau.webp" 
+      alt="Vue historique et gravure du patrimoine de Lutter" 
+      class="hero-banner-image"
+      loading="eager"
+      fetchpriority="high"
+    >
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">HISTOIRE et SOCIETE</h1>
+      <div class="hero-divider" aria-hidden="true">
+        <span class="hero-divider-symbol">✦</span>
+      </div>
+    </div>
+  </section>
+
+  <main id="main-content">
+    <!-- ======================================================================
+         3. FIL D'ARIANE & SOUS-TITRE INTRODUCTIF
+         ====================================================================== -->
+    <nav class="breadcrumb-section" aria-label="Fil d'Ariane">
+      <div class="breadcrumb-container">
+        <ol class="breadcrumb-nav">
+          <li class="breadcrumb-item"><a href="index.html">Accueil</a></li>
+          <li class="breadcrumb-item breadcrumb-current" aria-current="page">Histoire et société</li>
+        </ol>
+        <span class="intro-subtitle">« Un voyage dans le temps. »</span>
+      </div>
+    </nav>
+
+    <!-- ======================================================================
+         4. SECTION DE TEXTE DESCRIPTIF
+         Texte contextuel et historique de présentation
+         ====================================================================== -->
+    <section class="descriptive-section" aria-labelledby="desc-heading">
+      <div class="descriptive-container">
+        <div class="descriptive-header">
+          <span class="descriptive-tag" id="desc-heading">Mémoire & Terroir</span>
+        </div>
+        <p class="descriptive-lead">
+          Bienvenue sur le portail dédié au patrimoine historique de Lutter.
+        </p>
+        <div class="descriptive-body">
+          <p>
+            Niché au cœur du Sundgau, notre village possède une histoire riche et contrastée que cet espace vous invite à explorer. Entre ses vastes forêts et ses terres de cultures nourricières, Lutter abritait autrefois une démographie rurale active, encadrée par les institutions et les structures de pouvoirs d'époque qui régissaient la vie locale.
+          </p>
+          <p>
+            L'activité économique s'appuyait sur des savoir-faire traditionnels et des industries d'époque, à l'image des scieries qui valorisaient la ressource forestière environnante. Le territoire est également marqué par les vestiges imposants du château du Blochmont, témoin de la féodalité, ainsi que par la spiritualité et l'histoire du site de Mariabrunn. Enfin, la grande fresque locale garde la trace de destins singuliers et dramatiques, tel que celui de Bigenwald, ce riche habitant dont la fin tragique en 1575 a profondément marqué les mémoires de son temps.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. GRILLE DE BOUTONS CLIQUABLES (NAVIGATION SECONDAIRE PAR IMAGES)
+         Grille de 3x3 (7 sous-thématiques) avec images aux coins arrondis
+         ====================================================================== -->
+    <section class="secondary-nav-section" aria-labelledby="grid-heading">
+      <div class="secondary-nav-container">
+        <div class="section-headline">
+          <span class="section-badge">Chapitres & Explorations</span>
+          <h2 class="section-title" id="grid-heading">Thématiques Historiques</h2>
+        </div>
+
+        <div class="topic-grid">
+          <!-- Bouton 1 : Biegenwald -->
+          <a href="biegenwald.html" class="topic-card" title="Explorer : Biegenwald ou la vie de l'habitant vers 1575">
+            <div class="topic-image-wrap">
+              <img 
+                src="Images/patrimoine-lutter.fr_histoire-societe-biegenwald.webp" 
+                alt="Représentation de la vie de l'habitant Biegenwald vers 1575" 
+                class="topic-image"
+                loading="lazy"
+              >
+              <div class="topic-image-overlay"></div>
+              <span class="topic-card-badge">Chronique 1575</span>
+            </div>
+            <div class="topic-body">
+              <h3 class="topic-title">Biegenwald ou la vie de l'habitant vers 1575</h3>
+              <span class="topic-action">
+                Découvrir
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </span>
+            </div>
+          </a>
+
+          <!-- Bouton 2 : Pouvoirs et institutions -->
+          <a href="pouvoirs-institutions.html" class="topic-card" title="Explorer : Pouvoirs et institutions">
+            <div class="topic-image-wrap">
+              <img 
+                src="Images/patrimoine-lutter.fr_histoire-societe-ferrette.webp" 
+                alt="Pouvoirs et institutions dans le comté de Ferrette et à Lutter" 
+                class="topic-image"
+                loading="lazy"
+              >
+              <div class="topic-image-overlay"></div>
+              <span class="topic-card-badge">Seigneurie & Justice</span>
+            </div>
+            <div class="topic-body">
+              <h3 class="topic-title">Pouvoirs et institutions</h3>
+              <span class="topic-action">
+                Découvrir
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </span>
+            </div>
+          </a>
+
+          <!-- Bouton 3 : Château du Blochmont -->
+          <a href="chateau-blochmont.html" class="topic-card" title="Explorer : Chateau du Blochmont">
+            <div class="topic-image-wrap">
+              <img 
+                src="Images/patrimoine-lutter.fr_histoire-societe-blochmont.webp" 
+                alt="Ruines et forteresse féodale du château du Blochmont" 
+                class="topic-image"
+                loading="lazy"
+              >
+              <div class="topic-image-overlay"></div>
+              <span class="topic-card-badge">Forteresse Féodale</span>
+            </div>
+            <div class="topic-body">
+              <h3 class="topic-title">Chateau du Blochmont</h3>
+              <span class="topic-action">
+                Découvrir
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </span>
+            </div>
+          </a>
+
+          <!-- Bouton 4 : Mariabrunn -->
+          <a href="mariabrunn.html" class="topic-card" title="Explorer : Mariabrunn">
+            <div class="topic-image-wrap">
+              <img 
+                src="Images/patrimoine-lutter.fr_histoire-societe-brunn.webp" 
+                alt="Lieu-dit historique et sanctuaire de Mariabrunn" 
+                class="topic-image"
+                loading="lazy"
+              >
+              <div class="topic-image-overlay"></div>
+              <span class="topic-card-badge">Spiritualité & Source</span>
+            </div>
+            <div class="topic-body">
+              <h3 class="topic-title">Mariabrunn</h3>
+              <span class="topic-action">
+                Découvrir
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </span>
+            </div>
+          </a>
+
+          <!-- Bouton 5 : Cultures et forêts -->
+          <a href="cultures-forets.html" class="topic-card" title="Explorer : Cultures et forêts">
+            <div class="topic-image-wrap">
+              <img 
+                src="Images/patrimoine-lutter.fr_histoire-societe-culture.webp" 
+                alt="Paysages agraires, cultures nourricières et forêts du Sundgau" 
+                class="topic-image"
+                loading="lazy"
+              >
+              <div class="topic-image-overlay"></div>
+              <span class="topic-card-badge">Terroirs & Forêts</span>
+            </div>
+            <div class="topic-body">
+              <h3 class="topic-title">Cultures et forêts</h3>
+              <span class="topic-action">
+                Découvrir
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </span>
+            </div>
+          </a>
+
+          <!-- Bouton 6 : Industries -->
+          <a href="industries.html" class="topic-card" title="Explorer : Industries">
+            <div class="topic-image-wrap">
+              <img 
+                src="Images/patrimoine-lutter.fr_histoire-societe-industrie.webp" 
+                alt="Artisanat traditionnel, scieries et industries d'époque" 
+                class="topic-image"
+                loading="lazy"
+              >
+              <div class="topic-image-overlay"></div>
+              <span class="topic-card-badge">Savoir-faire & Moulins</span>
+            </div>
+            <div class="topic-body">
+              <h3 class="topic-title">Industries</h3>
+              <span class="topic-action">
+                Découvrir
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </span>
+            </div>
+          </a>
+
+          <!-- Bouton 7 : Démographie -->
+          <a href="demographie.html" class="topic-card" title="Explorer : Démographie du 16ème siècle jusqu'à aujourd'hui">
+            <div class="topic-image-wrap">
+              <img 
+                src="Images/patrimoine-lutter.fr_histoire-societe-demographie.webp" 
+                alt="Évolution démographique et généalogie de Lutter du 16e siècle à nos jours" 
+                class="topic-image"
+                loading="lazy"
+              >
+              <div class="topic-image-overlay"></div>
+              <span class="topic-card-badge">Registres & Habitants</span>
+            </div>
+            <div class="topic-body">
+              <h3 class="topic-title">Démographie du 16ème siècle jusqu'a aujourd'hui</h3>
+              <span class="topic-action">
+                Découvrir
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       6. PIED DE PAGE (FOOTER)
+       Strictement conforme à TEMPLATE.md (Noir #000000, texte blanc, 2 colonnes)
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <!-- Colonne Gauche (Identité & Partenaires) -->
+      <div class="footer-col-left">
+        <p class="footer-copyright">Copyright 2026 — Patrimoine de Lutter</p>
+        <div class="footer-logos" aria-label="Partenaires institutionnels">
+          <!-- Logo 1 : Association du patrimoine -->
+          <div class="footer-logo-badge" title="Association de Sauvegarde du Patrimoine de Lutter">
+            <svg class="footer-logo-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+              <path d="M2 17l10 5 10-5"></path>
+              <path d="M2 12l10 5 10-5"></path>
+            </svg>
+            <span>Assoc. Patrimoine</span>
+          </div>
+
+          <!-- Logo 2 : Village de Lutter -->
+          <div class="footer-logo-badge" title="Commune de Lutter (Sundgau)">
+            <svg class="footer-logo-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"></path>
+            </svg>
+            <span>Village de Lutter</span>
+          </div>
+
+          <!-- Logo 3 : ComCom -->
+          <div class="footer-logo-badge" title="Communauté de Communes du Sundgau">
+            <svg class="footer-logo-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span>ComCom Sundgau</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Colonne Droite (Navigation Secondaire & Liens Externes) -->
+      <div class="footer-col-right">
+        <a href="qui-sommes-nous.html" class="footer-btn-link">Qui sommes-nous ?</a>
+        <a href="nous-contacter.html" class="footer-btn-link">Nous contacter</a>
+        <a href="https://example.com/site-de-marc" target="_blank" rel="noopener noreferrer" class="footer-btn-link">Site de Marc</a>
+        <a href="https://www.commune-lutter.fr/le-village/" target="_blank" rel="noopener noreferrer" class="footer-btn-link">Site de la commune de Lutter</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script d'interactivité -->
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,318 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .header-bg { fill: #0f172a; }
+      .copper-line { stroke: #b87333; stroke-width: 4; }
+      .copper-accent { fill: #b87333; }
+      .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 26px; font-weight: bold; fill: #ffffff; }
+      .subtitle { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; fill: #94a3b8; }
+      .badge-bg { fill: #2c1a0e; stroke: #b87333; stroke-width: 1.5; rx: 16; }
+      .badge-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; font-weight: bold; fill: #e2a875; }
+
+      .root-box { fill: #0f172a; stroke: #b87333; stroke-width: 2.5; rx: 8; }
+      .root-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 16px; font-weight: bold; fill: #ffffff; text-anchor: middle; }
+      .root-sub { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #cbd5e1; text-anchor: middle; }
+
+      .col-card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 8; }
+      
+      .col-hdr-1 { fill: #1e3a5f; }
+      .col-hdr-2 { fill: #0f766e; }
+      .col-hdr-3 { fill: #854d0e; }
+      .col-hdr-4 { fill: #b45309; }
+      .col-hdr-5 { fill: #4338ca; }
+      .col-hdr-6 { fill: #15803d; }
+      .col-hdr-7 { fill: #334155; }
+
+      .col-pnum { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10px; font-weight: bold; fill: #e2e8f0; letter-spacing: 0.5px; }
+      .col-pname { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: bold; fill: #ffffff; }
+      .col-file { font-family: Consolas, monospace; font-size: 9.5px; fill: #fde68a; }
+
+      .sec-box { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1; rx: 5; }
+      .sec-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; font-weight: bold; fill: #0f172a; }
+      .item-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9.5px; fill: #334155; }
+      .bullet { fill: #b87333; }
+      .desc-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10px; fill: #475569; line-height: 1.4; }
+
+      .tag-bg { fill: #fef3c7; stroke: #fde68a; stroke-width: 1; rx: 4; }
+      .tag-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9px; font-weight: bold; fill: #92400e; }
+
+      .tree-link { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 4,3; fill: none; }
+      .footer-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #64748b; }
+    </style>
+  </defs>
+
+  <!-- Fond général -->
+  <rect width="1600" height="1000" class="bg" />
+
+  <!-- BANNIÈRE EN-TÊTE -->
+  <rect x="30" y="25" width="1540" height="70" rx="8" class="header-bg" />
+  <line x1="30" y1="95" x2="1570" y2="95" class="copper-line" />
+  <text x="55" y="57" class="title">ORGANIGRAMME &amp; ARCHITECTURE DU SITE WEB</text>
+  <text x="55" y="78" class="subtitle">Projet Patrimonial de Lutter (Haut-Rhin, Alsace) — Spécifications hiérarchiques des 7 pages</text>
+
+  <!-- Badge Charte -->
+  <rect x="1270" y="42" width="280" height="36" class="badge-bg" />
+  <text x="1410" y="65" text-anchor="middle" class="badge-text">CHARTE : NOIR &amp; CUIVRE (#B87333)</text>
+
+  <!-- NŒUD RACINE -->
+  <rect x="620" y="115" width="360" height="50" class="root-box" />
+  <text x="800" y="136" class="root-title">SITE LUTTER PATRIMOINE</text>
+  <text x="800" y="152" class="root-sub">Architecture globale — Arborescence 7 sections</text>
+
+  <!-- LIGNES ARBORESCENCE (BUS) -->
+  <path d="M 800 165 L 800 185" class="tree-link" />
+  <path d="M 137 185 L 1463 185" class="tree-link" />
+  
+  <path d="M 137 185 L 137 205" class="tree-link" />
+  <path d="M 358 185 L 358 205" class="tree-link" />
+  <path d="M 579 185 L 579 205" class="tree-link" />
+  <path d="M 800 185 L 800 205" class="tree-link" />
+  <path d="M 1021 185 L 1021 205" class="tree-link" />
+  <path d="M 1242 185 L 1242 205" class="tree-link" />
+  <path d="M 1463 185 L 1463 205" class="tree-link" />
+
+  <!-- ==================== COLONNE 1 : ACCUEIL ==================== -->
+  <g transform="translate(32, 205)">
+    <rect width="210" height="740" class="col-card" />
+    <path d="M 0 8 Q 0 0 8 0 L 202 0 Q 210 0 210 8 L 210 65 L 0 65 Z" class="col-hdr-1" />
+    <line x1="0" y1="65" x2="210" y2="65" class="copper-line" />
+    <text x="15" y="22" class="col-pnum">PAGE 01</text>
+    <text x="15" y="40" class="col-pname">Accueil</text>
+    <text x="15" y="56" class="col-file">index.html</text>
+
+    <!-- Contenu -->
+    <rect x="10" y="80" width="190" height="150" class="sec-box" />
+    <text x="20" y="102" class="sec-title">Portail &amp; Vitrine</text>
+    <circle cx="23" cy="122" r="3" class="bullet" />
+    <text x="32" y="125" class="item-text">Présentation du village</text>
+    <circle cx="23" cy="142" r="3" class="bullet" />
+    <text x="32" y="145" class="item-text">Hero banner immersive</text>
+    <circle cx="23" cy="162" r="3" class="bullet" />
+    <text x="32" y="165" class="item-text">Mise en avant patrimoine</text>
+    <circle cx="23" cy="182" r="3" class="bullet" />
+    <text x="32" y="185" class="item-text">Actualités &amp; agenda</text>
+    <circle cx="23" cy="202" r="3" class="bullet" />
+    <text x="32" y="205" class="item-text">Raccourcis navigation</text>
+  </g>
+
+  <!-- ==================== COLONNE 2 : VISITER ==================== -->
+  <g transform="translate(253, 205)">
+    <rect width="210" height="740" class="col-card" />
+    <path d="M 0 8 Q 0 0 8 0 L 202 0 Q 210 0 210 8 L 210 65 L 0 65 Z" class="col-hdr-2" />
+    <line x1="0" y1="65" x2="210" y2="65" class="copper-line" />
+    <text x="15" y="22" class="col-pnum">PAGE 02</text>
+    <text x="15" y="40" class="col-pname">Visiter Lutter</text>
+    <text x="15" y="56" class="col-file">visiter.html</text>
+
+    <!-- Contenu -->
+    <rect x="10" y="80" width="190" height="150" class="sec-box" />
+    <text x="20" y="102" class="sec-title">Guide du Visiteur</text>
+    <circle cx="23" cy="122" r="3" class="bullet" />
+    <text x="32" y="125" class="item-text">Circuits pédestres balisés</text>
+    <circle cx="23" cy="142" r="3" class="bullet" />
+    <text x="32" y="145" class="item-text">Plan interactif / Leaflet</text>
+    <circle cx="23" cy="162" r="3" class="bullet" />
+    <text x="32" y="165" class="item-text">Points d'intérêt majeurs</text>
+    <circle cx="23" cy="182" r="3" class="bullet" />
+    <text x="32" y="185" class="item-text">Accès &amp; stationnement</text>
+    <circle cx="23" cy="202" r="3" class="bullet" />
+    <text x="32" y="205" class="item-text">Conseils de visite</text>
+  </g>
+
+  <!-- ==================== COLONNE 3 : BATI ANCIEN ==================== -->
+  <g transform="translate(474, 205)">
+    <rect width="210" height="740" class="col-card" />
+    <path d="M 0 8 Q 0 0 8 0 L 202 0 Q 210 0 210 8 L 210 65 L 0 65 Z" class="col-hdr-3" />
+    <line x1="0" y1="65" x2="210" y2="65" class="copper-line" />
+    <text x="15" y="22" class="col-pnum">PAGE 03</text>
+    <text x="15" y="40" class="col-pname">Le Bâti Ancien</text>
+    <text x="15" y="56" class="col-file">bati-ancien.html</text>
+
+    <!-- Tag filtre -->
+    <rect x="10" y="75" width="190" height="20" class="tag-bg" />
+    <text x="105" y="89" text-anchor="middle" class="tag-text">FILTRES DYNAMIQUES JS</text>
+
+    <!-- 1535 - 1562 -->
+    <rect x="10" y="103" width="190" height="235" class="sec-box" />
+    <text x="18" y="120" class="sec-title">1535 à 1562 (Période 1)</text>
+    <text x="18" y="137" class="item-text">• 7 rue de Kiffis</text>
+    <text x="18" y="154" class="item-text">• 6 rue de Kiffis</text>
+    <text x="18" y="171" class="item-text">• 17 rue de Kiffis</text>
+    <text x="18" y="188" class="item-text">• 28 rue de Kiffis</text>
+    <text x="18" y="205" class="item-text">• 12/14 rue de Kiffis</text>
+    <text x="18" y="222" class="item-text">• 1 rue de Wolschwiller</text>
+    <text x="18" y="239" class="item-text">• 42 rue de Kiffis</text>
+    <text x="18" y="256" class="item-text">• 9 rue de Wolschwiller</text>
+    <text x="18" y="273" class="item-text">• 1 rue de Kiffis</text>
+    <text x="18" y="290" class="item-text">• Autres maisons</text>
+
+    <!-- 1581 - 1632 -->
+    <rect x="10" y="346" width="190" height="150" class="sec-box" />
+    <text x="18" y="363" class="sec-title">1581 à 1632 (Période 2)</text>
+    <text x="18" y="380" class="item-text">• 1 rue de l'Église</text>
+    <text x="18" y="397" class="item-text">• 3 rue de Wolschwiller</text>
+    <text x="18" y="414" class="item-text">• 4 rue de la Scierie</text>
+    <text x="18" y="431" class="item-text">• 7 rue de la Scierie</text>
+    <text x="18" y="448" class="item-text">• 54 rue de Kiffis</text>
+    <text x="18" y="465" class="item-text">• 11 rue de Kiffis</text>
+
+    <!-- Édifices remarquables -->
+    <rect x="10" y="504" width="190" height="100" class="sec-box" />
+    <text x="18" y="521" class="sec-title">Édifices Remarquables</text>
+    <text x="18" y="538" class="item-text">• Église Saint-Léger</text>
+    <text x="18" y="555" class="item-text">• École</text>
+    <text x="18" y="572" class="item-text">• Hostellerie paysanne</text>
+
+    <!-- Disparues -->
+    <rect x="10" y="612" width="190" height="70" class="sec-box" />
+    <text x="18" y="629" class="sec-title">Maisons Disparues</text>
+    <text x="18" y="647" class="item-text">• Fonds photographique</text>
+    <text x="18" y="663" class="item-text">• Archives et témoignages</text>
+  </g>
+
+  <!-- ==================== COLONNE 4 : ART D'HABITER ==================== -->
+  <g transform="translate(695, 205)">
+    <rect width="210" height="740" class="col-card" />
+    <path d="M 0 8 Q 0 0 8 0 L 202 0 Q 210 0 210 8 L 210 65 L 0 65 Z" class="col-hdr-4" />
+    <line x1="0" y1="65" x2="210" y2="65" class="copper-line" />
+    <text x="15" y="22" class="col-pnum">PAGE 04</text>
+    <text x="15" y="40" class="col-pname">L'Art d'Habiter</text>
+    <text x="15" y="56" class="col-file">art-habiter.html</text>
+
+    <!-- Ouvrages de pierre -->
+    <rect x="10" y="80" width="190" height="95" class="sec-box" />
+    <text x="18" y="98" class="sec-title">Ouvrages de pierre</text>
+    <text x="18" y="117" class="item-text">• Soubassements</text>
+    <text x="18" y="133" class="item-text">• Linteaux millésimés</text>
+    <text x="18" y="149" class="item-text">• Marques de tâcherons</text>
+
+    <!-- Ouvrages en bois -->
+    <rect x="10" y="185" width="190" height="95" class="sec-box" />
+    <text x="18" y="203" class="sec-title">Ouvrages en bois</text>
+    <text x="18" y="222" class="item-text">• Colombages &amp; pans</text>
+    <text x="18" y="238" class="item-text">• Poteaux corniers sculptés</text>
+    <text x="18" y="254" class="item-text">• Assemblages &amp; chevilles</text>
+
+    <!-- Charpentes & tuiles -->
+    <rect x="10" y="290" width="190" height="95" class="sec-box" />
+    <text x="18" y="308" class="sec-title">Charpentes &amp; tuiles</text>
+    <text x="18" y="327" class="item-text">• Structure des combles</text>
+    <text x="18" y="343" class="item-text">• Tuiles queue de castor</text>
+    <text x="18" y="359" class="item-text">• Isolation traditionnelle</text>
+
+    <!-- Organisation -->
+    <rect x="10" y="395" width="190" height="110" class="sec-box" />
+    <text x="18" y="413" class="sec-title">Cycles &amp; Organisation</text>
+    <text x="18" y="432" class="item-text">• Distribution (Stube, étable)</text>
+    <text x="18" y="448" class="item-text">• Caves &amp; greniers</text>
+    <text x="18" y="464" class="item-text">• Rythmes saisonniers</text>
+    <text x="18" y="480" class="item-text">• Évolution des familles</text>
+  </g>
+
+  <!-- ==================== COLONNE 5 : HISTOIRE & SOCIETE ==================== -->
+  <g transform="translate(916, 205)">
+    <rect width="210" height="740" class="col-card" />
+    <path d="M 0 8 Q 0 0 8 0 L 202 0 Q 210 0 210 8 L 210 65 L 0 65 Z" class="col-hdr-5" />
+    <line x1="0" y1="65" x2="210" y2="65" class="copper-line" />
+    <text x="15" y="22" class="col-pnum">PAGE 05</text>
+    <text x="15" y="40" class="col-pname">Histoire &amp; Société</text>
+    <text x="15" y="56" class="col-file">histoire-societe.html</text>
+
+    <!-- Thématique 1: Biegenwald -->
+    <rect x="10" y="78" width="190" height="72" class="sec-box" />
+    <text x="18" y="96" class="sec-title">1. Biegenwald</text>
+    <text x="18" y="114" class="item-text">• Histoire du ban</text>
+    <text x="18" y="130" class="item-text">• Toponymie &amp; seigneurie</text>
+
+    <!-- Thématique 2: Pouvoirs et institutions -->
+    <rect x="10" y="158" width="190" height="72" class="sec-box" />
+    <text x="18" y="176" class="sec-title">2. Pouvoirs &amp; institutions</text>
+    <text x="18" y="194" class="item-text">• Justice &amp; administration</text>
+    <text x="18" y="210" class="item-text">• Corporations &amp; vie commune</text>
+
+    <!-- Thématique 3: Château du Blochmont -->
+    <rect x="10" y="238" width="190" height="72" class="sec-box" />
+    <text x="18" y="256" class="sec-title">3. Château du Blochmont</text>
+    <text x="18" y="274" class="item-text">• Forteresse féodale</text>
+    <text x="18" y="290" class="item-text">• Seigneurs &amp; événements</text>
+
+    <!-- Thématique 4: Mariabrunn -->
+    <rect x="10" y="318" width="190" height="72" class="sec-box" />
+    <text x="18" y="336" class="sec-title">4. Mariabrunn</text>
+    <text x="18" y="354" class="item-text">• Lieu-dit historique</text>
+    <text x="18" y="370" class="item-text">• Sanctuaire &amp; dévotion</text>
+
+    <!-- Thématique 5: Cultures et forêts -->
+    <rect x="10" y="398" width="190" height="72" class="sec-box" />
+    <text x="18" y="416" class="sec-title">5. Cultures &amp; forêts</text>
+    <text x="18" y="434" class="item-text">• Terroirs agricoles</text>
+    <text x="18" y="450" class="item-text">• Forêts &amp; droit d'usage</text>
+
+    <!-- Thématique 6: Industries & Métiers -->
+    <rect x="10" y="478" width="190" height="72" class="sec-box" />
+    <text x="18" y="496" class="sec-title">6. Industries &amp; Métiers</text>
+    <text x="18" y="514" class="item-text">• Moulins, scieries</text>
+    <text x="18" y="530" class="item-text">• Artisanat traditionnel</text>
+
+    <!-- Thématique 7: Démographie -->
+    <rect x="10" y="558" width="190" height="72" class="sec-box" />
+    <text x="18" y="576" class="sec-title">7. Démographie</text>
+    <text x="18" y="594" class="item-text">• Évolution de la population</text>
+    <text x="18" y="610" class="item-text">• Généalogie &amp; recensements</text>
+  </g>
+
+  <!-- ==================== COLONNE 6 : ENVIRONNEMENT ==================== -->
+  <g transform="translate(1137, 205)">
+    <rect width="210" height="740" class="col-card" />
+    <path d="M 0 8 Q 0 0 8 0 L 202 0 Q 210 0 210 8 L 210 65 L 0 65 Z" class="col-hdr-6" />
+    <line x1="0" y1="65" x2="210" y2="65" class="copper-line" />
+    <text x="15" y="22" class="col-pnum">PAGE 06</text>
+    <text x="15" y="40" class="col-pname">Environnement</text>
+    <text x="15" y="56" class="col-file">environnement.html</text>
+
+    <!-- Contenu -->
+    <rect x="10" y="80" width="190" height="170" class="sec-box" />
+    <text x="20" y="102" class="sec-title">Cadre Naturel</text>
+    <circle cx="23" cy="122" r="3" class="bullet" />
+    <text x="32" y="125" class="item-text">Géologie du Jura alsacien</text>
+    <circle cx="23" cy="144" r="3" class="bullet" />
+    <text x="32" y="147" class="item-text">Collines &amp; paysages Sundgau</text>
+    <circle cx="23" cy="166" r="3" class="bullet" />
+    <text x="32" y="169" class="item-text">Faune remarquable</text>
+    <circle cx="23" cy="188" r="3" class="bullet" />
+    <text x="32" y="191" class="item-text">Flore &amp; zones humides</text>
+    <circle cx="23" cy="210" r="3" class="bullet" />
+    <text x="32" y="213" class="item-text">Préservation écologique</text>
+  </g>
+
+  <!-- ==================== COLONNE 7 : QUI SOMMES NOUS ==================== -->
+  <g transform="translate(1358, 205)">
+    <rect width="210" height="740" class="col-card" />
+    <path d="M 0 8 Q 0 0 8 0 L 202 0 Q 210 0 210 8 L 210 65 L 0 65 Z" class="col-hdr-7" />
+    <line x1="0" y1="65" x2="210" y2="65" class="copper-line" />
+    <text x="15" y="22" class="col-pnum">PAGE 07</text>
+    <text x="15" y="40" class="col-pname">Qui sommes nous ?</text>
+    <text x="15" y="56" class="col-file">qui-sommes-nous.html</text>
+
+    <!-- Contenu -->
+    <rect x="10" y="80" width="190" height="170" class="sec-box" />
+    <text x="20" y="102" class="sec-title">Association &amp; Contact</text>
+    <circle cx="23" cy="122" r="3" class="bullet" />
+    <text x="32" y="125" class="item-text">L'Association du patrimoine</text>
+    <circle cx="23" cy="144" r="3" class="bullet" />
+    <text x="32" y="147" class="item-text">Missions &amp; bénévoles</text>
+    <circle cx="23" cy="166" r="3" class="bullet" />
+    <text x="32" y="169" class="item-text">Formulaire de contact</text>
+    <circle cx="23" cy="188" r="3" class="bullet" />
+    <text x="32" y="191" class="item-text">Partenaires (Commune, ComCom)</text>
+    <circle cx="23" cy="210" r="3" class="bullet" />
+    <text x="32" y="213" class="item-text">Adhésions &amp; dons</text>
+  </g>
+
+  <!-- PIED DE PAGE -->
+  <line x1="30" y1="960" x2="1570" y2="960" stroke="#cbd5e1" stroke-width="1" />
+  <text x="35" y="980" class="footer-text">Site Web Lutter Patrimoine — Schéma technique d'arborescence (Organigramme)</text>
+  <text x="1565" y="980" text-anchor="end" class="footer-text">Conforme aux spécifications TEMPLATE.md &amp; ORGANIGRAMME.md</text>
+
+</svg>

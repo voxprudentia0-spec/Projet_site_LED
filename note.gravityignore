@@ -1,0 +1,52 @@
+___CLés et sécurités___
+Ne jamais lire les clés API sans demande formel de l'utilisateur.
+liste des fichier critiques:
+
+xxxxxxxx
+
+
+
+###NOTE PERSONNEL###
+liste des extensions clés
+
+##.gravity configuration simplifiéé et déclancheur (long texte)
+##.ts logique  complexe via Event SDK
+##.md documentation accessible pour l'IA
+##.prompt stockage propre des instructions textuelles de l'IA
+##.tool définition des actions que l'ia peut effectuer
+##.gravityignore liste des fichiers à ignorer
+##.yaml configuration de l'agent si autre ecosysteme que gravity 
+##.env gestion des key API 
+##.trigger déclancheur d'action
+
+
+
+##note futur :## 
+-mise en place des nuages de points
+-mise en place du graphique comprenant l'évolution des P/E sur 20 ans (chart)
+
+-création de la page sur l'indice buffet, recherche de documentation la dessus 
+
+### COMMANDES GIT UTILES ###
+# Initialisation et configuration
+- git init : Initialiser un nouveau dépôt local
+- git config --global user.name "Nom" : Configurer le nom d'utilisateur
+- git config --global user.email "email@ex.com" : Configurer l'email
+
+# Cycle de travail quotidien
+- git status : Voir l'état des fichiers (modifiés, suivis, etc.)
+- git add . : Ajouter toutes les modifications au suivi (staging)
+- git commit -m "message" : Enregistrer les modifications localement
+- git push : Envoyer les modifications vers GitHub
+- git pull : Récupérer les dernières modifications depuis GitHub
+
+# Navigation et historique
+- git log --oneline : Voir l'historique simplifié des commits
+- git diff : Voir les changements non enregistrés
+- git checkout -b nom-branche : Créer et aller sur une nouvelle branche
+- git branch : Lister les branches
+- git merge nom-branche : Fusionner une branche dans la branche actuelle
+
+# Distant (Remote)
+- git remote -v : Lister les liens vers les dépôts distants (GitHub)
+- git remote add origin URL : Lier le projet local à un nouveau dépôt GitHub
