@@ -7,6 +7,21 @@ Le fichier `MEMORY.md` représente la mémoire vive et le journal de bord du pro
 
 ## 📅 Historique des Opérations
 
+### 2026-11-30 - Intégration de la Carte Interactive Leaflet ("Le bâti ancien")
+- **Agent intervenant :** Agent_dev (Développeur & Expert UI/UX)
+- **Actions réalisées :**
+  - Remplacement du placeholder cartographique dans [`Website/bati-ancien.html`](file:///c:/Users/user/Documents/Projet_site_LED/Website/bati-ancien.html) par une carte interactive Leaflet.js centrée sur Lutter (`47.4660, 7.3805`) avec fond CartoDB Positron.
+  - Création de [`Website/js/bati-map.js`](file:///c:/Users/user/Documents/Projet_site_LED/Website/js/bati-map.js) intégrant les 18 bâtiments géolocalisés répartis en 3 catégories (9 maisons 1535-1562, 8 maisons 1581-1632, 1 édifice remarquable), des marqueurs SVG personnalisés par couleur, des vignettes popup avec photos `.webp` et une légende interactive filtrable.
+  - Ajout des styles de la carte, des marqueurs, de la légende responsive et des popups dans [`Website/css/bati-ancien.css`](file:///c:/Users/user/Documents/Projet_site_LED/Website/css/bati-ancien.css).
+
+### 2026-11-30 - Création de la Page "Le bâti ancien" (HTML/CSS/JS)
+- **Agent intervenant :** Agent_dev (Développeur & Expert UI/UX)
+- **Actions réalisées :**
+  - Création de [`Website/bati-ancien.html`](file:///c:/Users/user/Documents/Projet_site_LED/Website/bati-ancien.html) en reprenant strictement le Header, le Footer, le fil d'Ariane et la charte graphique de [`Website/histoire-societe.html`](file:///c:/Users/user/Documents/Projet_site_LED/Website/histoire-societe.html).
+  - Intégration de la bannière `banniere_bati_ancien.webp` avec titre `H1` « Le bâti ancien » et sous-titre « 1525 ».
+  - Ajout des sections « Un village dans le village » (avec encadré de légende dendrochronologie `1562d` et dates inscrites `1554`), du conteneur placeholder de carte interactive (500px), et de la section historique « Deux périodes de construction intensive ».
+  - Implémentation de [`Website/css/bati-ancien.css`](file:///c:/Users/user/Documents/Projet_site_LED/Website/css/bati-ancien.css) et [`Website/js/bati-ancien.js`](file:///c:/Users/user/Documents/Projet_site_LED/Website/js/bati-ancien.js) pour le catalogue interactif : barre de 4 boutons visuels (`.webp`) avec état actif accessible, panneau accordéon/tiroir animé affichant la grille secondaire (4 colonnes max sur desktop) chargée depuis `Grid_maison_1`, `Grid_maison_2`, `Grid_edifice` et l'état vide pour `Grid_disparu`.
+
 ### 2026-10-30 - Correction du Fil d'Ariane (Numérotation & Séparateur CSS)
 - **Agent intervenant :** Agent_dev (Développeur & Expert UI/UX)
 - **Actions réalisées :**

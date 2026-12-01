@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le bâti ancien | Patrimoine de Lutter</title>
+  <meta name="description" content="Découvrez le bâti ancien de Lutter depuis 1525 : un village de pierre entre deux guerres, deux périodes de construction intensive et le catalogue des édifices et maisons historiques.">
+
+  <!-- Polices Google Fonts (Cinzel pour les titres patrimoniaux et Plus Jakarta Sans pour le corps) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Leaflet CSS (carte interactive) -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  >
+
+  <!-- Feuilles de styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/bati-ancien.css">
+</head>
+<body>
+
+  <!-- ======================================================================
+       1. BARRE DE NAVIGATION (MENU SUPÉRIEUR)
+       Identique à la page "Histoire et société" (TEMPLATE.md)
+       ====================================================================== -->
+  <header class="site-header" id="main-header">
+    <div class="header-container">
+      <a href="index.html" class="logo-brand" title="Retour à l'accueil" aria-label="Accueil - Patrimoine de Lutter">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+      </a>
+
+      <!-- Bouton Menu Mobile (Burger) -->
+      <button type="button" class="mobile-menu-btn" aria-label="Ouvrir le menu de navigation" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <!-- Navigation Principale -->
+      <nav id="primary-nav" aria-label="Navigation principale">
+        <ul class="nav-links">
+          <li class="nav-item"><a href="index.html">Accueil</a></li>
+          <li class="nav-item"><a href="visiter.html">Visiter Lutter</a></li>
+          <li class="nav-item active"><a href="bati-ancien.html" aria-current="page">Le bâti ancien</a></li>
+          <li class="nav-item"><a href="art-habiter.html">L'art d'habiter</a></li>
+          <li class="nav-item"><a href="histoire-societe.html">Histoire et société</a></li>
+          <li class="nav-item"><a href="environnement.html">Environnement</a></li>
+          <li class="nav-item"><a href="qui-sommes-nous.html">Qui sommes nous ?</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       2. BANNIÈRE PRINCIPALE (HERO SECTION)
+       Image de fond banniere_bati_ancien.webp, H1 "Le bâti ancien", sous-titre "1525"
+       ====================================================================== -->
+  <section class="hero-banner" aria-label="Bannière du bâti ancien">
+    <img
+      src="Images/Image_Bati_ancien/banniere_bati_ancien.webp"
+      alt="Reconstitution du village ancien de Lutter et de ses maisons de pierre"
+      class="hero-banner-image bati-hero-image"
+      width="1600"
+      height="480"
+      loading="eager"
+      fetchpriority="high"
+    >
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">Le bâti ancien</h1>
+      <div class="hero-divider" aria-hidden="true">
+        <span class="hero-divider-symbol">✦</span>
+      </div>
+      <p class="hero-subtitle">1525</p>
+    </div>
+  </section>
+
+  <main id="main-content">
+    <!-- Fil d'Ariane cohérent avec "Histoire et société" -->
+    <nav class="breadcrumb-section" aria-label="Fil d'Ariane">
+      <div class="breadcrumb-container">
+        <ol class="breadcrumb-nav">
+          <li class="breadcrumb-item"><a href="index.html">Accueil</a></li>
+          <li class="breadcrumb-item breadcrumb-current" aria-current="page">Le bâti ancien</li>
+        </ol>
+        <span class="intro-subtitle">« Un village dans le village. »</span>
+      </div>
+    </nav>
+
+    <!-- ======================================================================
+         3. SECTION INTRODUCTION
+         ====================================================================== -->
+    <section class="descriptive-section bati-intro-section" aria-labelledby="intro-heading">
+      <div class="descriptive-container">
+        <div class="descriptive-header">
+          <span class="descriptive-tag">Patrimoine Architectural</span>
+        </div>
+        <h2 class="bati-section-heading" id="intro-heading">Un village dans le village</h2>
+        <div class="descriptive-body">
+          <p>
+            Un village de pierre de plus de 25 bâtiments, né il y a bientôt 500 ans, continue de vivre à Lutter, en toute discrétion. Il a été bâti entre deux guerres terribles qui ont marqué le Sundgau : la guerre des Paysans (1525) et la guerre de Trente Ans (1632).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. SECTION CARTE INTERACTIVE
+         Carte Leaflet centrée sur Lutter avec marqueurs et légende filtrable
+         ====================================================================== -->
+    <section class="bati-map-section" aria-labelledby="map-heading">
+      <div class="bati-map-container">
+        <div class="bati-map-frame">
+          <div class="bati-map-bar">
+            <div class="bati-map-bar-title">
+              <span class="descriptive-tag" id="map-heading">Carte du village</span>
+              <span class="bati-map-subtitle">Cliquez sur un repère pour découvrir le bâtiment</span>
+            </div>
+            <span class="bati-map-counter" id="bati-map-counter" aria-live="polite">18 bâtiments affichés</span>
+          </div>
+
+          <div class="bati-map-viewport">
+            <div id="bati-map" class="bati-map-canvas" role="region" aria-label="Carte interactive du bâti ancien de Lutter"></div>
+
+            <!-- Légende interactive avec filtres -->
+            <aside class="bati-map-legend" aria-label="Légende et filtres de la carte">
+              <h3 class="bati-legend-heading">Légende &amp; Filtres</h3>
+              <div class="bati-legend-items" role="group" aria-label="Afficher ou masquer les catégories sur la carte">
+                <button
+                  type="button"
+                  class="bati-legend-toggle is-active"
+                  data-map-category="maison-1"
+                  aria-pressed="true"
+                >
+                  <span class="bati-legend-check" aria-hidden="true">✓</span>
+                  <span class="bati-legend-swatch bati-swatch-maison-1" aria-hidden="true"></span>
+                  <span class="bati-legend-text">Maisons de 1535 - 1562</span>
+                  <span class="bati-legend-qty">9</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="bati-legend-toggle is-active"
+                  data-map-category="maison-2"
+                  aria-pressed="true"
+                >
+                  <span class="bati-legend-check" aria-hidden="true">✓</span>
+                  <span class="bati-legend-swatch bati-swatch-maison-2" aria-hidden="true"></span>
+                  <span class="bati-legend-text">Maisons de 1581 - 1632</span>
+                  <span class="bati-legend-qty">8</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="bati-legend-toggle is-active"
+                  data-map-category="edifice"
+                  aria-pressed="true"
+                >
+                  <span class="bati-legend-check" aria-hidden="true">✓</span>
+                  <span class="bati-legend-swatch bati-swatch-edifice" aria-hidden="true"></span>
+                  <span class="bati-legend-text">Édifices remarquables</span>
+                  <span class="bati-legend-qty">1</span>
+                </button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. SECTION HISTORIQUE
+         ====================================================================== -->
+    <section class="descriptive-section bati-history-section" aria-labelledby="history-heading">
+      <div class="descriptive-container">
+        <div class="descriptive-header">
+          <span class="descriptive-tag">Chronologie 1535 – 1632</span>
+        </div>
+        <h2 class="bati-section-heading" id="history-heading">Deux périodes de construction intensive</h2>
+        <div class="descriptive-body">
+          <p>
+            Durant ce siècle de paix relative, on reconnaît deux périodes de construction intensive. La première de 1535 à 1562 avec neuf maisons bâties, et la deuxième de 1610 à 1632 où une dizaine de maisons voient le jour. Cette pause de cinquante ans est brièvement interrompue autour des années 1580 avec trois maisons nouvelles. Déjà des changements s'y opèrent. Ils s'affirmeront pendant la deuxième période avec l'évolution de l'organisation fonctionnelle des maisons.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. SECTION CATALOGUE INTERACTIF DES BÂTIMENTS (GRILLE AVEC FILTRES)
+         Barre de sélection 4 colonnes + tiroir / accordéon avec grille 4 colonnes
+         ====================================================================== -->
+    <section class="secondary-nav-section bati-catalogue-section" aria-labelledby="catalogue-heading">
+      <div class="secondary-nav-container">
+        <div class="section-headline">
+          <span class="section-badge">Inventaire & Archives</span>
+          <h2 class="section-title" id="catalogue-heading">Catalogue des Bâtiments</h2>
+        </div>
+
+        <!-- Barre de sélection : 4 boutons visuels sur 1 ligne sur ordinateur -->
+        <div class="bati-filter-grid" role="group" aria-label="Filtrer les bâtiments par catégorie">
+          <button
+            type="button"
+            class="topic-card bati-filter-card"
+            id="filter-btn-maison-1"
+            data-category="maison-1"
+            aria-expanded="false"
+            aria-controls="bati-drawer"
+          >
+            <div class="topic-image-wrap">
+              <img
+                src="Images/Image_Bati_ancien/grid_maison_1.webp"
+                alt="Maison ancienne de la première période 1535-1562"
+                class="topic-image"
+                width="800"
+                height="600"
+                loading="lazy"
+              >
+              <div class="topic-image-overlay" aria-hidden="true"></div>
+              <span class="topic-card-badge">1535 – 1562</span>
+            </div>
+            <div class="topic-body">
+              <h3 class="topic-title">Première période (1535 – 1562)</h3>
+              <span class="topic-action">
+                <span class="bati-action-label">Afficher</span>
+                <svg class="bati-chevron" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6"/>
+                </svg>
+              </span>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            class="topic-card bati-filter-card"
+            id="filter-btn-maison-2"
+            data-category="maison-2"
+            aria-expanded="false"
+            aria-controls="bati-drawer"
+          >
+            <div class="topic-image-wrap">
+              <img
+                src="Images/Image_Bati_ancien/grid_maison_2.webp"
+                alt="Maison ancienne de la seconde période 1581-1632"
+                class="topic-image"
+                width="800"
+                height="600"
+                loading="lazy"
+              >
+              <div class="topic-image-overlay" aria-hidden="true"></div>
+              <span class="topic-card-badge">1581 – 1632</span>
+            </div>
+            <div class="topic-body">
+              <h3 class="topic-title">Seconde période (1581 – 1632)</h3>
+              <span class="topic-action">
+                <span class="bati-action-label">Afficher</span>
+                <svg class="bati-chevron" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6"/>
+                </svg>
+              </span>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            class="topic-card bati-filter-card"
+            id="filter-btn-edifice"
+            data-category="edifice"
+            aria-expanded="false"
+            aria-controls="bati-drawer"
+          >
+            <div class="topic-image-wrap">
+              <img
+                src="Images/Image_Bati_ancien/grid_edifice.webp"
+                alt="Édifice remarquable du village de Lutter"
+                class="topic-image"
+                width="800"
+                height="600"
+                loading="lazy"
+              >
+              <div class="topic-image-overlay" aria-hidden="true"></div>
+              <span class="topic-card-badge">Patrimoine public</span>
+            </div>
+            <div class="topic-body">
+              <h3 class="topic-title">Édifices remarquables</h3>
+              <span class="topic-action">
+                <span class="bati-action-label">Afficher</span>
+                <svg class="bati-chevron" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6"/>
+                </svg>
+              </span>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            class="topic-card bati-filter-card"
+            id="filter-btn-disparu"
+            data-category="disparu"
+            aria-expanded="false"
+            aria-controls="bati-drawer"
+          >
+            <div class="topic-image-wrap">
+              <img
+                src="Images/Image_Bati_ancien/grid_disparu.webp"
+                alt="Bâtiment ancien disparu à Lutter"
+                class="topic-image"
+                width="800"
+                height="800"
+                loading="lazy"
+              >
+              <div class="topic-image-overlay" aria-hidden="true"></div>
+              <span class="topic-card-badge">Archives</span>
+            </div>
+            <div class="topic-body">
+              <h3 class="topic-title">Maisons disparues</h3>
+              <span class="topic-action">
+                <span class="bati-action-label">Afficher</span>
+                <svg class="bati-chevron" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6"/>
+                </svg>
+              </span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Panneau accordéon / tiroir : grille secondaire des résultats -->
+        <div
+          id="bati-drawer"
+          class="bati-drawer"
+          hidden
+          aria-live="polite"
+        >
+          <div class="bati-drawer-inner">
+            <div class="bati-drawer-panel">
+              <div class="bati-drawer-header">
+                <div class="bati-drawer-title-group">
+                  <span class="bati-drawer-count" id="bati-drawer-count"></span>
+                  <h3 class="bati-drawer-title" id="bati-drawer-title"></h3>
+                </div>
+                <button type="button" class="bati-drawer-close" id="bati-drawer-close" aria-label="Fermer le panneau de résultats">
+                  <span>Fermer</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Grille secondaire : max 4 images par ligne sur ordinateur -->
+              <div class="bati-results-grid" id="bati-results-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       7. PIED DE PAGE (FOOTER)
+       Identique à la page "Histoire et société" (TEMPLATE.md)
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <!-- Colonne Gauche (Identité & Partenaires) -->
+      <div class="footer-col-left">
+        <p class="footer-copyright">Copyright 2026 — Patrimoine de Lutter</p>
+        <div class="footer-logos" aria-label="Partenaires institutionnels">
+          <!-- Logo 1 : Association du patrimoine -->
+          <div class="footer-logo-badge" title="Association de Sauvegarde du Patrimoine de Lutter">
+            <svg class="footer-logo-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+              <path d="M2 17l10 5 10-5"></path>
+              <path d="M2 12l10 5 10-5"></path>
+            </svg>
+            <span>Assoc. Patrimoine</span>
+          </div>
+
+          <!-- Logo 2 : Village de Lutter -->
+          <div class="footer-logo-badge" title="Commune de Lutter (Sundgau)">
+            <svg class="footer-logo-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"></path>
+            </svg>
+            <span>Village de Lutter</span>
+          </div>
+
+          <!-- Logo 3 : ComCom -->
+          <div class="footer-logo-badge" title="Communauté de Communes du Sundgau">
+            <svg class="footer-logo-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span>ComCom Sundgau</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Colonne Droite (Navigation Secondaire & Liens Externes) -->
+      <div class="footer-col-right">
+        <a href="qui-sommes-nous.html" class="footer-btn-link">Qui sommes-nous ?</a>
+        <a href="nous-contacter.html" class="footer-btn-link">Nous contacter</a>
+        <a href="https://example.com/site-de-marc" target="_blank" rel="noopener noreferrer" class="footer-btn-link">Site de Marc</a>
+        <a href="https://www.commune-lutter.fr/le-village/" target="_blank" rel="noopener noreferrer" class="footer-btn-link">Site de la commune de Lutter</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Leaflet JS (carte interactive) -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+
+  <!-- Scripts d'interactivité -->
+  <script src="js/main.js"></script>
+  <script src="js/bati-ancien.js"></script>
+  <script src="js/bati-map.js"></script>
+</body>
+</html>

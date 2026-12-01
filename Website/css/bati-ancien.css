@@ -1,0 +1,799 @@
+/* ==========================================================================
+   PAGE : LE BÂTI ANCIEN (bati-ancien.html)
+   Styles complémentaires à css/style.css dans le respect de la charte
+   ========================================================================== */
+
+/* --- 2. BANNIÈRE PRINCIPALE --- */
+.bati-hero-image {
+  object-position: center 45%;
+}
+
+.hero-subtitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.8vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  color: var(--color-white);
+  margin-top: 0.85rem;
+  -webkit-text-stroke: 1px #000000;
+  paint-order: stroke fill;
+  text-shadow:
+    -1.5px -1.5px 0 #000000,
+     1.5px -1.5px 0 #000000,
+    -1.5px  1.5px 0 #000000,
+     1.5px  1.5px 0 #000000,
+     0 3px 12px rgba(0, 0, 0, 0.85);
+}
+
+/* --- 3 & 5. SECTIONS INTRODUCTION ET HISTORIQUE --- */
+.bati-intro-section {
+  padding-bottom: 2rem;
+}
+
+.bati-history-section {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.bati-section-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+  font-weight: 600;
+  color: var(--color-text-main);
+  line-height: 1.35;
+  margin-bottom: 1.35rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Encadré d'information / Légende dendrochronologie */
+.bati-legend-box {
+  margin-top: 2rem;
+  padding: 1.4rem 1.75rem;
+  background-color: var(--color-bg-card-alt);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-copper);
+  border-radius: 12px;
+}
+
+.bati-legend-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+  color: var(--color-copper-dark);
+}
+
+.bati-legend-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  stroke: var(--color-copper);
+}
+
+.bati-legend-title {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.bati-legend-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bati-legend-list li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  color: var(--color-text-main);
+  font-size: 0.98rem;
+}
+
+.bati-date-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 68px;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-copper);
+  color: var(--color-copper-dark);
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* --- 4. SECTION CARTE INTERACTIVE --- */
+:root {
+  --map-cat-1: #B84A39;
+  --map-cat-1-dark: #7A2B1F;
+  --map-cat-2: #2F5D7C;
+  --map-cat-2-dark: #1D3D53;
+  --map-cat-3: #2E6F40;
+  --map-cat-3-dark: #1B4728;
+}
+
+.bati-map-section {
+  padding: 1rem 2rem;
+}
+
+.bati-map-container {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.bati-map-frame {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.bati-map-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  padding: 1rem 1.5rem;
+  background-color: var(--color-bg-card);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.bati-map-bar-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+
+.bati-map-subtitle {
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+}
+
+.bati-map-counter {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-copper-dark);
+  background: var(--color-copper-glow);
+  border: 1px solid rgba(184, 115, 51, 0.3);
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+}
+
+.bati-map-viewport {
+  position: relative;
+  width: 100%;
+  height: 540px;
+  background-color: #efece6;
+}
+
+.bati-map-canvas {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  font-family: var(--font-sans);
+}
+
+/* Légende interactive intégrée sur la carte */
+.bati-map-legend {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  z-index: 500;
+  width: min(300px, calc(100% - 2.5rem));
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(25, 18, 10, 0.14);
+  padding: 0.95rem 1rem;
+}
+
+.bati-legend-heading {
+  font-family: var(--font-serif);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-main);
+  margin-bottom: 0.65rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.bati-legend-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.bati-legend-toggle {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  border-radius: 9px;
+  border: 1px solid var(--color-border);
+  background: var(--color-white);
+  color: var(--color-text-main);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.bati-legend-toggle:hover {
+  border-color: var(--color-copper);
+  background: #fffcf8;
+}
+
+.bati-legend-toggle:focus-visible {
+  outline: 3px solid var(--color-copper);
+  outline-offset: 2px;
+}
+
+.bati-legend-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border-radius: 5px;
+  border: 1.5px solid var(--color-copper);
+  background-color: var(--color-copper);
+  color: var(--color-white);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.bati-legend-toggle[aria-pressed="false"] {
+  opacity: 0.58;
+  background: var(--color-bg-card-alt);
+}
+
+.bati-legend-toggle[aria-pressed="false"] .bati-legend-check {
+  background-color: transparent;
+  border-color: #a89f94;
+  color: transparent;
+}
+
+.bati-legend-toggle[aria-pressed="false"] .bati-legend-text {
+  text-decoration: line-through;
+}
+
+.bati-legend-swatch {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid var(--color-white);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+
+.bati-swatch-maison-1 { background-color: var(--map-cat-1); }
+.bati-swatch-maison-2 { background-color: var(--map-cat-2); }
+.bati-swatch-edifice  { background-color: var(--map-cat-3); }
+
+.bati-legend-text {
+  flex: 1;
+  line-height: 1.25;
+}
+
+.bati-legend-qty {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  background: var(--color-bg-card-alt);
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+}
+
+/* Marqueurs / Emblèmes personnalisés Leaflet */
+.bati-leaflet-divicon {
+  background: transparent;
+  border: none;
+}
+
+.bati-marker-pin {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2.5px solid var(--color-white);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.32);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bati-marker-pin:hover,
+.bati-leaflet-divicon:focus-visible .bati-marker-pin {
+  transform: rotate(-45deg) scale(1.16);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42);
+}
+
+.bati-marker-pin svg {
+  width: 16px;
+  height: 16px;
+  transform: rotate(45deg);
+  fill: none;
+  stroke: var(--color-white);
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bati-marker-maison-1 {
+  background-color: var(--map-cat-1);
+  outline: 1.5px solid var(--map-cat-1-dark);
+}
+
+.bati-marker-maison-2 {
+  background-color: var(--map-cat-2);
+  outline: 1.5px solid var(--map-cat-2-dark);
+}
+
+.bati-marker-edifice {
+  background-color: var(--map-cat-3);
+  outline: 1.5px solid var(--map-cat-3-dark);
+}
+
+/* Vignette / Popup Leaflet harmonisée avec les cartes du site */
+.bati-leaflet-popup .leaflet-popup-content-wrapper {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 12px 32px rgba(25, 18, 10, 0.22);
+  background: var(--color-bg-card);
+}
+
+.bati-leaflet-popup .leaflet-popup-content {
+  margin: 0;
+  width: 260px !important;
+}
+
+.bati-leaflet-popup .leaflet-popup-tip {
+  background: var(--color-bg-card);
+}
+
+.bati-leaflet-popup .leaflet-popup-close-button {
+  top: 8px;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  line-height: 24px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.65);
+  color: var(--color-white);
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  transition: background-color 0.2s ease;
+}
+
+.bati-leaflet-popup .leaflet-popup-close-button:hover {
+  background: var(--color-copper);
+  color: var(--color-white);
+}
+
+.bati-popup-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.bati-popup-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: #2b2520;
+  overflow: hidden;
+}
+
+.bati-popup-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bati-popup-body {
+  padding: 0.9rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.bati-popup-badge {
+  align-self: flex-start;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-white);
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+}
+
+.bati-popup-badge-maison-1 { background-color: var(--map-cat-1); }
+.bati-popup-badge-maison-2 { background-color: var(--map-cat-2); }
+.bati-popup-badge-edifice  { background-color: var(--map-cat-3); }
+
+.bati-popup-title {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+  line-height: 1.3;
+  margin-top: 0.15rem;
+}
+
+.bati-popup-meta {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  line-height: 1.35;
+}
+
+/* --- 6. SECTION CATALOGUE INTERACTIF DES BÂTIMENTS --- */
+.bati-catalogue-section {
+  padding-top: 2.5rem;
+}
+
+/* Barre de sélection : 4 colonnes sur 1 ligne sur ordinateur */
+.bati-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+/* Réinitialisation bouton natif tout en gardant le style .topic-card */
+.bati-filter-card {
+  appearance: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  border: 2px solid var(--color-border);
+  padding: 0;
+  background: var(--color-bg-card);
+  position: relative;
+}
+
+.bati-filter-card:hover {
+  translate: 0 -8px;
+  border-color: var(--color-copper);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.bati-filter-card .topic-image-wrap {
+  aspect-ratio: 4 / 3;
+}
+
+.bati-filter-card .topic-body {
+  padding: 1.25rem 1.35rem 1.45rem;
+}
+
+.bati-filter-card .topic-title {
+  font-size: 1.05rem;
+  margin-bottom: 0.85rem;
+}
+
+/* Indicateur actif (ne repose pas uniquement sur la couleur) */
+.bati-filter-card::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 4px solid transparent;
+  transition: border-color 0.25s ease;
+}
+
+.bati-filter-card[aria-expanded="true"] {
+  border-color: var(--color-copper);
+  box-shadow: var(--shadow-card-hover);
+  background-color: #fffdfa;
+}
+
+.bati-filter-card[aria-expanded="true"]::after {
+  border-block-end-color: var(--color-copper);
+}
+
+.bati-filter-card[aria-expanded="true"] .topic-title {
+  color: var(--color-copper-dark);
+}
+
+.bati-filter-card[aria-expanded="true"] .topic-card-badge {
+  background: var(--color-copper-dark);
+  border-color: var(--color-copper-light);
+}
+
+.bati-chevron {
+  transition: transform 0.3s ease;
+}
+
+.bati-filter-card[aria-expanded="true"] .bati-chevron {
+  transform: rotate(180deg);
+}
+
+.bati-filter-card:hover .bati-chevron {
+  transform: translateY(2px);
+}
+
+.bati-filter-card[aria-expanded="true"]:hover .bati-chevron {
+  transform: rotate(180deg) translateY(-2px);
+}
+
+/* --- PANNEAU ACCORDÉON / TIROIR SECONDAIRE --- */
+.bati-drawer {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.bati-drawer[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bati-drawer {
+    transition: grid-template-rows 0.38s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease;
+  }
+}
+
+.bati-drawer.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.bati-drawer-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.bati-drawer-panel {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-copper);
+  border-radius: var(--border-radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 2rem;
+}
+
+.bati-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.bati-drawer-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.bati-drawer-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-copper-dark);
+}
+
+.bati-drawer-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+
+.bati-drawer-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1rem;
+  min-block-size: 38px;
+  border-radius: 999px;
+  background-color: var(--color-bg-card-alt);
+  border: 1px solid var(--color-border-hover);
+  color: var(--color-text-main);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.bati-drawer-close svg {
+  width: 16px;
+  height: 16px;
+}
+
+.bati-drawer-close:hover {
+  border-color: var(--color-copper);
+  color: var(--color-copper-dark);
+  background-color: var(--color-copper-glow);
+}
+
+.bati-drawer-close:focus-visible {
+  outline: 3px solid var(--color-copper);
+  outline-offset: 2px;
+}
+
+/* Grille secondaire : 4 colonnes maximum sur grand écran */
+.bati-results-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.bati-house-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-card);
+  border-radius: var(--border-radius-card);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-smooth);
+}
+
+.bati-house-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--color-copper);
+}
+
+.bati-house-card .topic-image-wrap {
+  aspect-ratio: 4 / 3;
+}
+
+.bati-house-card:hover .topic-image {
+  transform: scale(1.07);
+}
+
+.bati-house-card:hover .topic-image-overlay {
+  opacity: 0.3;
+}
+
+.bati-house-card .topic-body {
+  padding: 1.15rem 1.25rem 1.35rem;
+  gap: 0.35rem;
+}
+
+.bati-house-card .topic-title {
+  font-size: 1.02rem;
+  margin-bottom: 0.25rem;
+}
+
+.bati-house-card:hover .topic-title {
+  color: var(--color-copper-dark);
+}
+
+.bati-house-meta {
+  font-size: 0.86rem;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+/* État vide (ex: Maisons disparues) */
+.bati-empty-state {
+  grid-column: 1 / -1;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  background-color: var(--color-bg-card-alt);
+  border: 1px dashed var(--color-border-hover);
+  border-radius: 14px;
+  color: var(--color-text-muted);
+}
+
+.bati-empty-icon {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 0.85rem;
+  stroke: var(--color-copper);
+}
+
+.bati-empty-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+  margin-bottom: 0.4rem;
+}
+
+.bati-empty-desc {
+  font-size: 0.95rem;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 1024px) {
+  .bati-filter-grid,
+  .bati-results-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.35rem;
+  }
+
+  .bati-drawer-panel {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .bati-map-section {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .bati-map-viewport {
+    height: 400px;
+  }
+
+  .bati-map-bar {
+    padding: 0.85rem 1rem;
+  }
+
+  .bati-map-legend {
+    position: static;
+    width: 100%;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    box-shadow: none;
+    background: var(--color-bg-card);
+  }
+
+  .bati-map-viewport {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bati-map-canvas {
+    height: 360px;
+  }
+
+  .bati-filter-grid,
+  .bati-results-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .bati-legend-box {
+    padding: 1.15rem 1.25rem;
+  }
+
+  .bati-drawer-panel {
+    padding: 1.25rem;
+  }
+}
